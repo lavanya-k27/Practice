@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Login Form</title>
+    <style>
+      input {
+        padding: 10px;
+        width: 250px;
+        margin: 10px;
+        border-radius: 5px;
+        border-width: 1px;
+      }
+
+      .blue {
+        padding: 10px;
+        width: 70px;
+        margin: 10px;
+        border-radius: 5px;
+        border: none;
+        background-color: rgb(0, 123, 255);
+        color: white;
+      }
+      .password {
+        padding: 8px;
+        width: 55px;
+        margin: 10px;
+        border-radius: 10px;
+        border: none;
+        background-color: rgb(24, 151, 155);
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+      const container = document.querySelector(".js-container");
+
+      const InputForm = () => {
+        const [email, setEmail] = React.useState("");
+        const [password, setPassword] = React.useState("");
+        const [showPassword, setShowPassword] = React.useState(false);
+
+        const handleEmailChange = (e) => {
+          setEmail(e.target.value);
+        };
+
+        const handlePassword = (e) => {
+          setPassword(e.target.value);
+        };
+
+        const handleShowPassword = () => {
+          setShowPassword(!showPassword);
+        };
+        return (
+          <div>
+            <div>
+              <input
+                placeHolder="Email"
+                onChange={handleEmailChange}
+                value={email}
+              />
+            </div>
+            <div>
+              <input
+                placeHolder="password"
+                onChange={handlePassword}
+                value={password}
+                type={showPassword ? "text" : "password"}
+              />
+              <button className="password" onClick={handleShowPassword}>
+                {showPassword ? "Hide" : "show"}
+              </button>
+            </div>
+            <button className="blue">Login</button>
+            <button className="blue">Sign Up</button>
+          </div>
+        );
+      };
+
+      function App() {
+        return (
+          <>
+            <h1>Hello! Welcome to my Website</h1>
+            <InputForm />
+          </>
+        );
+      }
+
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
